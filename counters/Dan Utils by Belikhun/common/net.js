@@ -161,7 +161,25 @@ const Net = {
 			signal.addEventListener("abort", forward);
 
 		try {
-			const response = await fetch(proxy.url + encodeURIComponent(url), { signal: controller.signal });
+			const response = await fetch(proxy.url + encodeURIComponent(url), {
+				headers: {
+					"Ovrd-Accept": "*/*",
+					"Ovrd-Accept-Encoding": "gzip, deflate, br, zstd",
+					"Ovrd-Accept-Language": "vi,en-US;q=0.9,en;q=0.8",
+					"Ovrd-Origin": "https://mania-tracker.com",
+					"Ovrd-Priority": "u=1, i",
+					"Ovrd-Referer": "https://mania-tracker.com/",
+					"Ovrd-Sec-Ch-Ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+					"Ovrd-Sec-Ch-Ua-Mobile": "?0",
+					"Ovrd-Sec-Ch-Ua-Platform": "\"Windows\"",
+					"Ovrd-Sec-Fetch-Dest": "empty",
+					"Ovrd-Sec-Fetch-Mode": "cors",
+					"Ovrd-Sec-Fetch-Site": "same-site",
+					"Ovrd-User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+				},
+				signal: controller.signal
+			});
+
 			const text = await response.text();
 
 			if (!proxy.unwrap)
